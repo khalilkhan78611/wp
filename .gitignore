@@ -1,0 +1,11 @@
+# WordPress specific
+wp-config.php
+wp-content/uploads/
+wp-content/upgrade/
+wp-content/cache/
+
+# General
+.DS_Store
+Thumbs.db
+node_modules/
+vendor/

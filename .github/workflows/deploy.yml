@@ -1,0 +1,25 @@
+name: Deploy to Wasmer
+
+# This action runs on every push to the 'main' branch
+on:
+  push:
+    branches: [ "main" ]
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      # 1. Checks out your repository's code
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      # 2. Sets up the Wasmer CLI in the environment
+      - name: Setup Wasmer
+        uses: wasmer/setup-wasmer@v3
+        with:
+          version: "latest"
+
+      # 3. Runs the wasmer deploy command
+      #    It uses the secret token for authentication.
+      - name: Deploy to Wasmer
+        run: wasmer deploy --token ${{ secrets.WASMER_TOKEN }} --non-interactive

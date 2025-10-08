@@ -1,0 +1,17 @@
+# wasmer.toml
+
+# Define the package name. Use your GitHub username and repo name for clarity.
+package = "khalilkhan78611/wp"
+
+[dependencies]
+# Depend on the official WordPress package from Wasmer
+"wasmer/wordpress" = "6.5.2"
+
+[[command]]
+name = "wp"
+runner = "wasi"
+module = "wasmer/wordpress"
+
+[command.annotations]
+# This turns the command into an HTTP server
+http = { public-dir = "." }
